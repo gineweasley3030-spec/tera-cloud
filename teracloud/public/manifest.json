@@ -1,0 +1,10 @@
+{
+  "name": "טרה-קלאוד",
+  "short_name": "TeraCloud",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eef3f7",
+  "theme_color": "#0f6f72",
+  "description": "אחסון ענן פרטי עם דפדפן, טלפון ותיקיות.",
+  "icons": []
+}

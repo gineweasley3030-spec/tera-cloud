@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f6f72" />
+    <title>טרה-קלאוד</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="auth-panel" id="authPanel">
+        <div class="brand-block">
+          <p class="eyebrow">אחסון ענן פרטי</p>
+          <h1>טרה-קלאוד</h1>
+          <p class="subtle">קבצים נשמרים בצד השרת. במחשב נשארת רק האפליקציה, לא כל הטרה בייט.</p>
+          <div class="feature-strip">
+            <span>1TB לכל משתמש</span>
+            <span>העלאה מהירה</span>
+            <span>גישה מכל מקום</span>
+          </div>
+        </div>
+
+        <form id="authForm" class="auth-form">
+          <label>
+            שם משתמש
+            <input id="username" autocomplete="username" required minlength="3" />
+          </label>
+          <label>
+            סיסמה
+            <input id="password" type="password" autocomplete="current-password" required minlength="6" />
+          </label>
+          <div class="actions">
+            <button type="submit" data-action="login">כניסה</button>
+            <button type="button" class="secondary" id="registerBtn">הרשמה</button>
+          </div>
+          <p class="message" id="authMessage"></p>
+        </form>
+      </section>
+
+      <section class="drive-panel hidden" id="drivePanel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">מחובר בתור <span id="activeUser"></span></p>
+            <h1>הקבצים שלי</h1>
+          </div>
+          <div class="top-actions">
+            <button class="secondary" id="pasteBtn" disabled>הדבקה</button>
+            <button class="secondary" id="logoutBtn">יציאה</button>
+          </div>
+        </header>
+
+        <div class="dashboard">
+          <div class="meter">
+            <div class="meter-text">
+              <span id="usedText">0 GB</span>
+              <span>מתוך 1 TB</span>
+            </div>
+            <div class="meter-track"><div id="meterFill"></div></div>
+          </div>
+          <div class="clipboard-card" id="clipboardCard">אין קובץ מועתק או גזור</div>
+        </div>
+        <div class="access-card" id="accessCard"></div>
+
+        <label class="upload-zone" id="uploadZone">
+          <input id="fileInput" type="file" multiple />
+          <span>גרור לכאן או בחר קבצים להעלאה</span>
+          <small>הקבצים מועלים לשרת בסטרימינג ולא נשמרים כעותק נוסף באפליקציה.</small>
+        </label>
+        <div id="uploadQueue" class="upload-queue"></div>
+
+        <div class="list-head">
+          <div>
+            <h2>קבצים</h2>
+            <div class="breadcrumbs" id="breadcrumbs"></div>
+          </div>
+          <div class="list-actions">
+            <button class="secondary" id="newFolderBtn">תיקייה חדשה</button>
+            <button class="secondary" id="refreshBtn">רענון</button>
+          </div>
+        </div>
+        <div id="fileList" class="file-list"></div>
+        <p class="message" id="driveMessage"></p>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

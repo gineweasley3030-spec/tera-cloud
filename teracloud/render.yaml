@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: teracloud
+    env: docker
+    plan: starter
+    disk:
+      name: teracloud-data
+      mountPath: /data
+      sizeGB: 10
+    envVars:
+      - key: TERA_CLOUD_DATA
+        value: /data
+      - key: HOST
+        value: 0.0.0.0
